@@ -20,9 +20,43 @@ This skill provides guidance for writing, optimizing, and debugging T-SQL querie
 
 ## Installation
 
+### From .skill package (Recommended)
+
+Download `sql-expert.skill` from this repository. The archive contains a top-level `sql-expert/`
+folder, so extract into the `skills` directory itself rather than into a subfolder named for the skill.
+
+#### User-level (all projects)
+
+**macOS/Linux:**
+```bash
+mkdir -p ~/.claude/skills && unzip sql-expert.skill -d ~/.claude/skills/
+```
+
+**Windows (PowerShell):**
+```powershell
+Expand-Archive sql-expert.skill -DestinationPath $HOME\.claude\skills\
+```
+
+#### Project-level (current project only)
+
+**macOS/Linux:**
+```bash
+mkdir -p .claude/skills && unzip sql-expert.skill -d .claude/skills/
+```
+
+**Windows (PowerShell):**
+```powershell
+Expand-Archive sql-expert.skill -DestinationPath .claude\skills\
+```
+
+> Verified on PowerShell 7. If Windows PowerShell 5.1 rejects the `.skill` extension,
+> copy the file to `sql-expert.zip` and expand that instead.
+
+### From source
+
 Clone this repository, then copy the `sql-expert` folder to your skills directory:
 
-### User-level (all projects)
+#### User-level (all projects)
 
 **macOS/Linux:**
 ```bash
@@ -34,7 +68,7 @@ cp -r sql-expert ~/.claude/skills/
 Copy-Item -Recurse sql-expert $HOME\.claude\skills\
 ```
 
-### Project-level (current project only)
+#### Project-level (current project only)
 
 **macOS/Linux:**
 ```bash
@@ -50,7 +84,11 @@ Copy-Item -Recurse sql-expert .claude\skills\
 
 ```
 SQL-Expert/
+├── .githooks/
+│   ├── install.sh                # Points core.hooksPath at .githooks (run once per clone)
+│   └── pre-commit                # Repacks sql-expert.skill when skill sources are staged
 ├── README.md
+├── sql-expert.skill              # Packaged skill (zip of sql-expert/) for direct install
 └── sql-expert/                   # <- Copy this folder to your skills directory
     ├── SKILL.md                  # Main skill definition with core instructions
     └── references/
@@ -73,6 +111,38 @@ Once installed, Claude Code will automatically use this skill when you ask about
 ## SQL Server Version Support
 
 The skill covers features from SQL Server 2016 through 2022, with version annotations where applicable.
+
+## Skill Development
+
+`sql-expert.skill` is a committed binary, so it goes stale the moment a source file is
+committed without repacking. A versioned pre-commit hook closes that gap. Run once per
+clone:
+
+```bash
+./.githooks/install.sh
+```
+
+That sets `core.hooksPath` to the tracked `.githooks/` directory — git does not clone
+`.git/hooks`, so a hook only survives if it is committed and pointed at explicitly.
+
+The hook repacks `sql-expert.skill` **only when something under `sql-expert/` is
+staged**, and packs from the git index rather than the working tree — so the archive always
+matches the commit, even under partial staging (`git add -p`). Commits that touch only the
+README or changelog leave the archive untouched.
+
+```
+$ git commit -m "Add MERGE upsert pattern"
+pre-commit: repacked sql-expert.skill ( 24K)
+```
+
+| Situation | Hook behaviour |
+|-----------|----------------|
+| Staged change under `sql-expert/` | Repacks and stages the archive |
+| Only non-skill files staged | Skips; archive untouched |
+| Skill directory deleted | Drops the stale archive from the commit |
+| `zip` unavailable | Warns and lets the commit proceed |
+
+Bypass once with `git commit --no-verify`.
 
 ## License
 

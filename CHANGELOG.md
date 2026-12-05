@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.3.0] - 2026-12-05
+
+### Added
+
+- **Skill package** - `sql-expert.skill` archive at the repository root for installing without cloning; extracts to a top-level `sql-expert/` folder matching the skill's `name` field
+- **Package installation** - README instructions for extracting the package at user and project level on macOS/Linux and Windows, including a fallback for Windows PowerShell 5.1
+- **Pre-commit hook** - `.githooks/pre-commit` repacks `sql-expert.skill` whenever anything under `sql-expert/` is staged, keeping the committed archive in sync with its sources. Packs from the git index rather than the working tree, so the archive matches the commit even under partial staging (`git add -p`). Skips commits that touch no skill files, drops the archive if the skill directory is removed, and warns instead of failing when `zip` is unavailable
+- **Hook installer** - `.githooks/install.sh` sets `core.hooksPath` to the tracked hooks directory, since git does not clone `.git/hooks`
+
+### Changed
+
+- **Installation docs** - Folder-copy instructions moved under a "From source" subsection; the `.skill` package is now the recommended install method
+
 ## [1.2.0] - 2026-04-12
 
 ### Changed

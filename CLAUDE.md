@@ -4,13 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Claude Code skill for Microsoft SQL Server and T-SQL development. It contains no executable code—only markdown documentation that Claude Code loads when users ask about SQL Server topics.
+This is a Claude Code skill for Microsoft SQL Server and T-SQL development. The skill contains no executable code—only markdown documentation that Claude Code loads when users ask about SQL Server topics.
 
 ## Repository Structure
 
 ```
 SQL-Expert/
+├── .githooks/             # Versioned git hooks (install.sh, pre-commit)
 ├── README.md              # Installation instructions
+├── sql-expert.skill       # Generated zip of sql-expert/ for direct install
 └── sql-expert/            # The skill folder (users copy this to their skills directory)
     ├── SKILL.md           # Main skill definition with frontmatter and core instructions
     └── references/        # Detailed reference documentation
@@ -20,6 +22,12 @@ SQL-Expert/
         ├── data-types.md  # Type selection, collation, storage optimization
         └── transactions.md # Isolation levels, deadlocks, distributed transactions
 ```
+
+## Packaging
+
+`sql-expert.skill` is a committed binary that must stay in sync with `sql-expert/`. The `.githooks/pre-commit` hook repacks it automatically when skill sources are staged, and packs from the git index so the archive matches the commit even under partial staging.
+
+Do not repack manually in a commit the hook will also touch, and do not edit the archive directly—it is generated. If the hook is not installed in this clone (`git config core.hooksPath` is empty), run `./.githooks/install.sh`.
 
 ## Skill Frontmatter
 
