@@ -42,6 +42,15 @@ if ! git diff --cached --name-only --diff-filter=ACMRD -- "$skill_dir" | grep -q
     exit 0
 fi
 
+# zip follows symlinks, so a staged link would pack whatever it points at -- possibly
+# a file outside the repo -- into a committed, published archive. Mode 120000 = symlink.
+staged_symlinks=$(git ls-files -s -- "$skill_dir" | awk -F'\t' '/^120000 / { print $2 }')
+if [[ -n "$staged_symlinks" ]]; then
+    printf 'pre-commit: refusing to pack symlinks under %s/:\n%s\n' "$skill_dir" "$staged_symlinks" >&2
+    printf 'Replace them with regular files, or unstage them.\n' >&2
+    exit 1
+fi
+
 staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
 
