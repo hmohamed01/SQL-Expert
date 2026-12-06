@@ -98,9 +98,9 @@ Do not rely solely on training data for exact T-SQL syntax, parameter lists, or 
 
 ### When to Verify
 
-**MUST verify** — exact function signatures, parameter names/types, return types, version-introduced annotations
-**SHOULD verify** — version-specific feature availability when user specifies a SQL Server version different from 2019+
-**Skip verification** — general best practices, fundamental SQL syntax (SELECT, JOIN, WHERE), patterns covered in bundled references
+- **MUST verify** — exact function signatures, parameter names/types, return types, version-introduced annotations
+- **SHOULD verify** — version-specific feature availability when user specifies a SQL Server version different from 2019+
+- **Skip verification** — general best practices, fundamental SQL syntax (SELECT, JOIN, WHERE), patterns covered in bundled references
 
 ### Documentation Sources (Raw Markdown)
 
