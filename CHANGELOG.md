@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- **Live Verification** - MUST/SHOULD/Skip verification tiers in SKILL.md are now a bulleted list; as consecutive lines without blank lines between them, GitHub rendered them as one run-on paragraph
+
 ## [1.3.1] - 2026-12-05
 
 ### Security
